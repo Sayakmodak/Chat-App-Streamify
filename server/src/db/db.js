@@ -5,6 +5,7 @@ export const connectDb = async () => {
     await mongoose.connect(process.env.DB_STRING);
     console.log("Database connected");
   } catch (error) {
+    console.log(error);
     console.log("Error connecting to database");
   }
 };

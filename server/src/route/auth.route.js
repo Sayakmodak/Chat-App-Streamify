@@ -3,8 +3,8 @@ import { login, register, logout } from "../controller/auth.controller.js";
 
 const route = express.Router();
 
-route.post("register", register);
-route.post("login", login);
-route.post("login", logout);
+route.post("/register", register);
+route.post("/login", login);
+route.post("/logout", logout);
 
 export default route;
