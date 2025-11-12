@@ -43,7 +43,7 @@ const userSchema = new mongoose.Schema(
       type: String,
       default: "",
     },
-    isAuthenticated: {
+    isOnboarded: {
       type: Boolean,
       default: false,
     },

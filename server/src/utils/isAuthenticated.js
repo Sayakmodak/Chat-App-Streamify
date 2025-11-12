@@ -23,7 +23,7 @@ export const isAuthenticated = async (req, res) => {
   } catch (error) {
     return res.status(500).json({
       success: false,
-      message: "Could not decode",
+      message: "Failed to authenticate",
     });
   }
 };

@@ -2,6 +2,7 @@ import { userModel } from "../models/user.model.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
+import { upsertUsers } from "../lib/stream.js";
 dotenv.config({});
 
 export const register = async (req, res) => {
@@ -14,12 +15,19 @@ export const register = async (req, res) => {
         message: "all feilds are required",
       });
     }
+    // checking the password length
+    if (password.length < 6) {
+      return res.status(500).json({
+        success: false,
+        message: "Password must be more than 6 chracters",
+      });
+    }
 
     // email format checking
     let regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     if (!regex.test(email)) {
       return res.status(500).json({
-        message: "Invalid email address",
+        message: "Invalid email address, check the email name",
       });
     }
 
@@ -39,12 +47,25 @@ export const register = async (req, res) => {
     const randomNum = Math.floor(Math.random() * 100) + 1;
     const randomAvatarPic = `https://avatar.iran.liara.run/public/${randomNum}`;
 
+    // create and store the user in the db
     const user = await userModel.create({
       fullName: fullName,
       email: email,
       password: hashedPassword,
       profilePic: randomAvatarPic,
     });
+
+    try {
+      // upsert the user in Stream
+      await upsertUsers({
+        id: user._id,
+        name: user.fullName,
+        image: user.profilePic || "",
+      });
+      console.log(`Stream user created for ${user.fullName}`);
+    } catch (error) {
+      console.log("Error creating stream user ", error);
+    }
 
     return res.status(201).json({
       success: true,
@@ -81,7 +102,6 @@ export const login = async (req, res) => {
 
     const isValidPassword = await bcrypt.compare(password, user.password);
     if (!isValidPassword) {
-      // false
       return res.status(404).json({
         success: false,
         message: "Invalid credentials",
@@ -128,6 +148,17 @@ export const logout = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Could not logged in",
+    });
+  }
+};
+
+export const onboard = async (req, res) => {
+  try {
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error",
     });
   }
 };
