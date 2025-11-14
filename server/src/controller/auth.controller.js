@@ -55,10 +55,12 @@ export const register = async (req, res) => {
       profilePic: randomAvatarPic,
     });
 
+    // 1. create the user in the db
+    // 2. create the user in the STREAM
     try {
       // upsert the user in Stream
       await upsertUsers({
-        id: user._id,
+        id: user._id.toString(),
         name: user.fullName,
         image: user.profilePic || "",
       });
@@ -112,7 +114,6 @@ export const login = async (req, res) => {
     const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET_KEY, {
       expiresIn: "1d",
     });
-    // console.log("token ", token);
 
     // store the token in the cookie
     res.cookie("token", token, {
@@ -152,8 +153,103 @@ export const logout = async (req, res) => {
   }
 };
 
+export const getUser = async (req, res) => {
+  try {
+    const userId = req.id;
+
+    const user = await userModel.findById(userId).select("-password");
+    if (!user) {
+      return res.status(404).jso({
+        success: false,
+        message: "Could not find the user",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      user,
+    });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).status({
+      success: false,
+      message: "Internal server error",
+    });
+  }
+};
+
 export const onboard = async (req, res) => {
   try {
+    const { fullName, bio, learningLanguage, nativeLanguage, location } =
+      req.body;
+    // console.log(fullName, bio, learningLanguage, nativeLanguage, location);
+
+    const missingFileds = [
+      !fullName && "fullName",
+      !bio && "bio",
+      !learningLanguage && "learningLanguage",
+      !nativeLanguage && "nativeLanguage",
+      !location && "location",
+    ].filter(Boolean);
+
+    if (
+      !fullName ||
+      !bio ||
+      !learningLanguage ||
+      !nativeLanguage ||
+      !location
+    ) {
+      return res.status(404).json({
+        success: false,
+        message: "All feilds are required",
+        missingFileds,
+      });
+    }
+
+    const userId = req.id;
+    const user = await userModel.findById(userId);
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+
+    const userData = {
+      fullName,
+      bio,
+      learningLanguage,
+      nativeLanguage,
+      location,
+      isOnboarded: true,
+    };
+
+    // userId tak update kora hobe ki diye, seta holo userData
+    const updatedUser = await userModel
+      .findByIdAndUpdate(userId, userData, {
+        new: true,
+      })
+      .select("-password");
+
+    try {
+      // update the user in STREAM
+      await upsertUsers({
+        id: updatedUser._id.toString(),
+        name: updatedUser.fullName,
+        image: updatedUser.profilePic || "",
+      });
+      console.log(
+        `Successfully updated in the STREAM for ${updatedUser.fullName}`
+      );
+    } catch (error) {
+      console.log("Error in updating the user in STREAM ", error);
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Successfully updated",
+      updatedUser,
+    });
   } catch (error) {
     console.log(error);
     return res.status(500).json({
