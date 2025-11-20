@@ -4,6 +4,7 @@ import cors from "cors";
 dotenv.config({});
 import { connectDb } from "./db/db.js";
 import authRoute from "./route/auth.route.js";
+import userRoute from "./route/user.route.js";
 import cookieParser from "cookie-parser";
 import bodyParser from "body-parser";
 const port = process.env.PORT;
@@ -25,6 +26,7 @@ app.get("/", async (req, res) => {
 });
 
 app.use("/api/auth/", authRoute);
+app.use("/api/user/", userRoute);
 
 app.listen(port, () => {
   console.log(`Server listening at port ${port}`);
