@@ -15,7 +15,7 @@ connectDb();
 app.use(express.json());
 app.use(bodyParser.json()); // to support JSON bodies
 app.use(bodyParser.urlencoded());
-app.use(cors());
+app.use(cors()); // that allows sending cookies to the FE
 app.use(cookieParser());
 app.use(express.urlencoded());
 

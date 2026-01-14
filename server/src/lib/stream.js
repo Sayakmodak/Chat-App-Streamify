@@ -21,3 +21,13 @@ export const upsertUsers = async (userData) => {
     console.log("Error in upserting a user ", error);
   }
 };
+
+export const generateStreamToken = (userId) => {
+  try {
+    const userIdStr = userId.toString();
+    const createToken = streamClient.createToken(userIdStr);
+    return createToken;
+  } catch (error) {
+    console.log("Error in generating stream token ", error);
+  }
+};

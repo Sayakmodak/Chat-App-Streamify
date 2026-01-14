@@ -1,3 +1,4 @@
+import { useQueries, useQuery } from '@tanstack/react-query';
 import { useState } from 'react'
 
 function App() {
@@ -11,6 +12,16 @@ function App() {
   function handleReset(){
     setCount(0);
   }
+
+  // use queries
+  const getTodos = async () =>{
+    const data = await fetch("https://jsonplaceholder.typicode.com/todos/");
+    return data;
+  }
+
+  const {query} = useQuery({queryKey: ["todos"], queryFn: getTodos});
+
+  console.log(query);
   return (
     <>
       <div>
@@ -32,12 +43,6 @@ function App() {
       <div data-theme="night" className='border border-green-800'>
         <button className="btn btn-neutral">Neutral</button>
         <button className="btn btn-primary">Primary</button>
-        <button className="btn btn-secondary">Secondary</button>
-        <button className="btn btn-accent">Accent</button>
-        <button className="btn btn-info">Info</button>
-        <button className="btn btn-success">Success</button>
-        <button className="btn btn-warning">Warning</button>
-        <button className="btn btn-error">Error</button>
       </div>
     </>
   );

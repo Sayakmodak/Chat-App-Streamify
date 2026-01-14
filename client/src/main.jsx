@@ -1,16 +1,21 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import {createBrowserRouter, RouterProvider} from "react-router-dom";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import "./index.css";
 import App from "./App.jsx";
-import HomePage from './pages/HomePage';
+import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage.jsx";
 import SignUpPage from "./pages/LoginPage.jsx";
 import OnboardingPage from "./pages/LoginPage.jsx";
-import CallPage from './pages/CallPage';
-import NotificationPage from './pages/NotificationPage';
+import CallPage from "./pages/CallPage";
+import NotificationPage from "./pages/NotificationPage";
 import ChatPage from "./pages/ChatPage.jsx";
 import { Toaster } from "react-hot-toast";
+import {
+  QueryClient,
+  QueryClientProvider,
+} from "@tanstack/react-query";
+
 
 const router = createBrowserRouter([
   {
@@ -43,11 +48,14 @@ const router = createBrowserRouter([
   },
 ]);
 
+// Create a client
+const queryClient = new QueryClient();
+
 createRoot(document.getElementById("root")).render(
-  <StrictMode>
-    {/* <App /> */}
-    <Toaster />
-    <RouterProvider router={router} />
-    
-  </StrictMode>
+  <QueryClientProvider client={queryClient}>
+    <StrictMode>
+      <Toaster />
+      <RouterProvider router={router} />
+    </StrictMode>
+  </QueryClientProvider>
 );

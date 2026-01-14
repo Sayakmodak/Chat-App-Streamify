@@ -86,10 +86,14 @@ export const register = async (req, res) => {
 export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
+    const missingFields = [!email && "email", !password && "password"].filter(
+      Boolean
+    );
     if (!email || !password) {
       return res.status(404).json({
         success: false,
         message: "All fields are required",
+        missingFields,
       });
     }
 

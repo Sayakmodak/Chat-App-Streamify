@@ -1,0 +1,14 @@
+Golden Rule of two character's scenario
+    always see:
+        1. jokhon keo amk req pathabe tokhon ami ho66i receiver
+            main -> recipient's view
+        2. jokhon ami kau k pathabo tokhon ami ho66i sender
+            main -> sender's view
+
+
+what should be used React Tenstack or React Redux RTK Query
+    if the application is using React Redux for managing state, then use RTK Query
+    otherwise Tenstack
+
+
+Either create a "HomePage" for the home page or use the "app.jsx" for the home page 

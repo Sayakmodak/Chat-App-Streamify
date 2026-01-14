@@ -1,4 +1,3 @@
-import { ReminderTimer } from "stream-chat";
 import { friendModel } from "../models/friends.model.js";
 import { userModel } from "../models/user.model.js";
 
@@ -79,6 +78,7 @@ export const sendFriendRequest = async (req, res) => {
       });
     }
 
+    // check whether the user is present or not in the db
     const user = await userModel.findById(userId);
     if (!user) {
       return res.status(400).json({
@@ -86,6 +86,7 @@ export const sendFriendRequest = async (req, res) => {
       });
     }
 
+    // check whether the recipient is present or not in the db
     const recipient = await userModel.findById(recipientId);
     if (!recipient) {
       return res.status(404).json({
@@ -120,7 +121,7 @@ export const sendFriendRequest = async (req, res) => {
       recipient: recipientId,
     });
 
-    return res.status(200).json({
+    return res.status(201).json({
       success: true,
       message: "Friend request has been created",
       createRequest,
@@ -137,7 +138,7 @@ export const sendFriendRequest = async (req, res) => {
 export const acceptFriendRequest = async (req, res) => {
   try {
     // Now, see from receiver point of view
-    const userId = req.id; // recipient
+    const userId = req.id; // receiver
     const { recipientId } = req.params;
     console.log(recipientId);
 
@@ -196,9 +197,9 @@ export const getFriendrequests = async (req, res) => {
     const currentUserId = req.id;
     console.log(currentUserId);
 
-    const friendReqMsg = await friendModel
+    const showAllFriendReq = await friendModel
       .find({
-        recipient: currentUserId,
+        recipient: currentUserId, // receiver's view
         status: "pending",
       })
       .populate(
@@ -208,14 +209,14 @@ export const getFriendrequests = async (req, res) => {
 
     const acceptedFriendReqMsg = await friendModel
       .find({
-        sender: currentUserId,
+        sender: currentUserId, // sender's view
         status: "accepted",
       })
       .populate("recipient", "fullName profilePic");
 
     return res.status(200).json({
       success: true,
-      friendReqMsg,
+      showAllFriendReq,
       acceptedFriendReqMsg,
     });
   } catch (error) {
