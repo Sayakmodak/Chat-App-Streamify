@@ -11,4 +11,68 @@ what should be used React Tenstack or React Redux RTK Query
     otherwise Tenstack
 
 
-Either create a "HomePage" for the home page or use the "app.jsx" for the home page 
+Either create a "HomePage" for the home page or use the "app.jsx" for the home page
+
+stream API
+jwt secret code
+mongo db
+
+
+
+
+
+const getAllFriendReq = async (req, res) => {
+  try {
+    // receiver's point of view
+    const userId = req.id; // receiver
+    await friendModel
+      .find({
+        recipient: userId,
+        status: "pending",
+      })
+      .populate("sender");
+  } catch (error) {}
+};
+
+
+const getOutGoingReq = async (req, res)=>{
+  try {
+    // sender's point of view
+    const userId = req.id;
+    await friendModel.find({
+      sender: userId,
+      status: "pending"
+    }).populate("recipient", )
+  } catch (error) {
+    
+  }
+}
+
+
+const res = await axios.get("http://localhost:3000/api/auth);
+return res.data;
+
+res : {
+  data: {
+    success: true,
+    message: ....
+  }
+}
+
+error.message --> returns axios error
+error.response.data.message --> returns user controller message
+
+
+<Link to"/dashboard"> instead of <a> to prevent full page reloads
+
+02:49
+
+
+signUp --> normal user data
+signIn --> token creation(jwt.sign), cookie save(res.cookie)
+isAuthenticated --> related to signIn(verifies the cookie using jwt.verify)
+req.id = decode.id;
+
+create the signUp and Login page
+after signUp redirect to the login page
+add the protected route

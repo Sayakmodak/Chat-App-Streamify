@@ -1,51 +1,64 @@
-import { useQueries, useQuery } from '@tanstack/react-query';
-import { useState } from 'react'
+import {useQuery } from '@tanstack/react-query';
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import HomePage from './pages/HomePage';
+import SignUpPage from './pages/SignUpPage';
+import LoginPage from './pages/LoginPage';
+import ProtectedRoutes from './utils/ProtectedRoutes';
+import axios from 'axios';
+import CallPage from './pages/CallPage';
+import NotificationPage from './pages/NotificationPage';
+import OnboardingPage from './pages/OnboardingPage';
+import ChatPage from './pages/ChatPage';
 
 function App() {
-  let [count, setCount] = useState(0);
-  
-  function increment(){
-    count++;
-    setCount(count);
-  }
+  const {data, isLoading, isSuccess, isError} = useQuery({
+    queryKey: ['authUser'],
+    queryFn: async () =>{
+      const response = await axios.get("http://localhost:3000/api/auth/me");
+      return response.data;
+    }
+  })
 
-  function handleReset(){
-    setCount(0);
-  }
+  const isUser = data?.user;
 
-  // use queries
-  const getTodos = async () =>{
-    const data = await fetch("https://jsonplaceholder.typicode.com/todos/");
-    return data;
-  }
+  const router = createBrowserRouter([
+    {
+      path: "/",
+      element: <HomePage/>
+    },
+    {
+      path: "/signup",
+      element: <SignUpPage/>
+    },
+    {
+      path: "/login",
+      element: <LoginPage/>
+    },
 
-  const {query} = useQuery({queryKey: ["todos"], queryFn: getTodos});
+    {
+      element: <ProtectedRoutes isAuthenticated={isUser}/>,
+      children: [
+        {
+        path: "/call",
+        element: <CallPage />,
+      },
+      {
+        path: "/notifications",
+        element: <NotificationPage />,
+      },
+      {
+        path: "/onboarding",
+        element: <OnboardingPage />,
+      },
+      {
+        path: "/chat",
+        element: <ChatPage />,
+      },
+      ]
+    }
 
-  console.log(query);
-  return (
-    <>
-      <div>
-        <button
-          className="text-center border border-red-600 ml-175 mt-20 mb-10 font-medium text-4xl"
-          onClick={increment}
-        >
-          Click
-        </button>
-        <button
-          className="text-center border border-red-600 ml-175 mb-10 font-medium text-4xl"
-          onClick={handleReset}
-        >
-          Reset
-        </button>
-        <h1 className="font-bold text-5xl text-center">{count}</h1>
-      </div>
-
-      <div data-theme="night" className='border border-green-800'>
-        <button className="btn btn-neutral">Neutral</button>
-        <button className="btn btn-primary">Primary</button>
-      </div>
-    </>
-  );
+  ])
+  return <RouterProvider router={router}/>;
 }
 
 export default App

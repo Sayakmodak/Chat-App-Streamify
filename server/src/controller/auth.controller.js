@@ -7,17 +7,18 @@ dotenv.config({});
 
 export const register = async (req, res) => {
   try {
-    const { fullName, email, password } = req.body;
+    const { name, email, password } = req.body;
+    console.log(name, email, password);
 
-    if (!fullName || !email || !password) {
-      return res.status(500).json({
+    if (!name || !email || !password) {
+      return res.status(400).json({
         success: false,
         message: "all feilds are required",
       });
     }
     // checking the password length
     if (password.length < 6) {
-      return res.status(500).json({
+      return res.status(400).json({
         success: false,
         message: "Password must be more than 6 chracters",
       });
@@ -26,7 +27,7 @@ export const register = async (req, res) => {
     // email format checking
     let regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     if (!regex.test(email)) {
-      return res.status(500).json({
+      return res.status(400).json({
         message: "Invalid email address, check the email name",
       });
     }
@@ -34,7 +35,7 @@ export const register = async (req, res) => {
     // if the user already exists
     const isUserExists = await userModel.findOne({ email: email });
     if (isUserExists) {
-      return res.status(500).json({
+      return res.status(400).json({
         success: false,
         message: "User already exists, try different email",
       });
@@ -49,7 +50,7 @@ export const register = async (req, res) => {
 
     // create and store the user in the db
     const user = await userModel.create({
-      fullName: fullName,
+      fullName: name,
       email: email,
       password: hashedPassword,
       profilePic: randomAvatarPic,
@@ -71,7 +72,7 @@ export const register = async (req, res) => {
 
     return res.status(201).json({
       success: true,
-      message: "User is registered successfully",
+      message: "You're all set! Your account is ready",
       user,
     });
   } catch (error) {
@@ -87,7 +88,7 @@ export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
     const missingFields = [!email && "email", !password && "password"].filter(
-      Boolean
+      Boolean,
     );
     if (!email || !password) {
       return res.status(404).json({
@@ -163,7 +164,7 @@ export const getUser = async (req, res) => {
 
     const user = await userModel.findById(userId).select("-password");
     if (!user) {
-      return res.status(404).jso({
+      return res.status(404).json({
         success: false,
         message: "Could not find the user",
       });
@@ -188,7 +189,7 @@ export const onboard = async (req, res) => {
       req.body;
     // console.log(fullName, bio, learningLanguage, nativeLanguage, location);
 
-    const missingFileds = [
+    const missingFields = [
       !fullName && "fullName",
       !bio && "bio",
       !learningLanguage && "learningLanguage",
@@ -205,8 +206,8 @@ export const onboard = async (req, res) => {
     ) {
       return res.status(404).json({
         success: false,
-        message: "All feilds are required",
-        missingFileds,
+        message: "All fields are required",
+        missingFields,
       });
     }
 
@@ -243,7 +244,7 @@ export const onboard = async (req, res) => {
         image: updatedUser.profilePic || "",
       });
       console.log(
-        `Successfully updated in the STREAM for ${updatedUser.fullName}`
+        `Successfully updated in the STREAM for ${updatedUser.fullName}`,
       );
     } catch (error) {
       console.log("Error in updating the user in STREAM ", error);

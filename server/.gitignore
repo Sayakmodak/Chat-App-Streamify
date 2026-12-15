@@ -1,0 +1,8 @@
+node_modules
+.env
+note.txt
+
+mongodb+srv://sayak:<db_password>@chat-app.racaqmk.mongodb.net/
+mongodb+srv://sayak:<db_password>@chat-app.racaqmk.mongodb.net/
+
+02.27.28

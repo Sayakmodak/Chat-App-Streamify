@@ -15,9 +15,13 @@ connectDb();
 app.use(express.json());
 app.use(bodyParser.json()); // to support JSON bodies
 app.use(bodyParser.urlencoded());
-app.use(cors()); // that allows sending cookies to the FE
+app.use(express.urlencoded({ extended: true }));
+app.use(
+  cors({
+    origin: "http://localhost:5173", // that allows sending cookies to the FE, that allows a server to indicate any origins
+  }),
+);
 app.use(cookieParser());
-app.use(express.urlencoded());
 
 app.get("/", async (req, res) => {
   return res.status(200).json({

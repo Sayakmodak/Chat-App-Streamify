@@ -1,4 +1,5 @@
 import { generateStreamToken } from "../lib/stream.js";
+import { friendModel } from "./../models/friends.model";
 
 export const getSteamToken = async (req, res) => {
   try {

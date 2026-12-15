@@ -194,7 +194,7 @@ export const acceptFriendRequest = async (req, res) => {
 
 export const getFriendrequests = async (req, res) => {
   try {
-    const currentUserId = req.id;
+    const currentUserId = req.id; // recipient
     console.log(currentUserId);
 
     const showAllFriendReq = await friendModel
@@ -204,7 +204,7 @@ export const getFriendrequests = async (req, res) => {
       })
       .populate(
         "sender",
-        "fullName nativeLanguage learningLanguage profilePic"
+        "fullName nativeLanguage learningLanguage profilePic",
       );
 
     const acceptedFriendReqMsg = await friendModel
@@ -239,7 +239,7 @@ export const getOutGoingReq = async (req, res) => {
       })
       .populate(
         "recipient",
-        "fullName profilePic bio nativeLanguage learningLanguage location"
+        "fullName profilePic bio nativeLanguage learningLanguage location",
       );
 
     return res.status(200).json({
@@ -253,4 +253,17 @@ export const getOutGoingReq = async (req, res) => {
       message: "Internal Server error",
     });
   }
+};
+
+const acceptedMsg = async (req, res) => {
+  try {
+    const senderId = req.id;
+    // sender er request accepted korbe
+    await friendModel
+      .find({
+        sender: senderId,
+        status: "accepted",
+      })
+      .populate("recipient");
+  } catch (error) {}
 };
