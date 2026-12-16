@@ -13,14 +13,14 @@ export const register = async (req, res) => {
     if (!name || !email || !password) {
       return res.status(400).json({
         success: false,
-        message: "all feilds are required",
+        message: "all fields are required",
       });
     }
     // checking the password length
     if (password.length < 6) {
       return res.status(400).json({
         success: false,
-        message: "Password must be more than 6 chracters",
+        message: "Password must be more than 6 characters",
       });
     }
 
@@ -46,7 +46,7 @@ export const register = async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, saltRounds);
 
     const randomNum = Math.floor(Math.random() * 100) + 1;
-    const randomAvatarPic = `https://avatar.iran.liara.run/public/${randomNum}`;
+    const randomAvatarPic = `https://api.dicebear.com/11.x/adventurer/svg?seed=${randomNum}`;
 
     // create and store the user in the db
     const user = await userModel.create({
@@ -54,6 +54,16 @@ export const register = async (req, res) => {
       email: email,
       password: hashedPassword,
       profilePic: randomAvatarPic,
+    });
+
+    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET_KEY, {
+      expiresIn: "1d",
+    });
+
+    res.cookie("token", token, {
+      maxAge: 1000 * 60 * 60 * 24,
+      httpOnly: true,
+      secure: false,
     });
 
     // 1. create the user in the db
@@ -74,6 +84,7 @@ export const register = async (req, res) => {
       success: true,
       message: "You're all set! Your account is ready",
       user,
+      token,
     });
   } catch (error) {
     console.log(error);
@@ -176,7 +187,7 @@ export const getUser = async (req, res) => {
     });
   } catch (error) {
     console.log(error);
-    return res.status(500).status({
+    return res.status(500).json({
       success: false,
       message: "Internal server error",
     });
@@ -185,25 +196,18 @@ export const getUser = async (req, res) => {
 
 export const onboard = async (req, res) => {
   try {
-    const { fullName, bio, learningLanguage, nativeLanguage, location } =
-      req.body;
+    const { name, bio, learningLanguage, nativeLanguage, location } = req.body;
     // console.log(fullName, bio, learningLanguage, nativeLanguage, location);
 
     const missingFields = [
-      !fullName && "fullName",
+      !name && "name",
       !bio && "bio",
       !learningLanguage && "learningLanguage",
       !nativeLanguage && "nativeLanguage",
       !location && "location",
     ].filter(Boolean);
 
-    if (
-      !fullName ||
-      !bio ||
-      !learningLanguage ||
-      !nativeLanguage ||
-      !location
-    ) {
+    if (!name || !bio || !learningLanguage || !nativeLanguage || !location) {
       return res.status(404).json({
         success: false,
         message: "All fields are required",
@@ -221,7 +225,7 @@ export const onboard = async (req, res) => {
     }
 
     const userData = {
-      fullName,
+      fullName: name,
       bio,
       learningLanguage,
       nativeLanguage,
@@ -252,7 +256,7 @@ export const onboard = async (req, res) => {
 
     return res.status(200).json({
       success: true,
-      message: "Successfully updated",
+      message: "Successfully Onboarded",
       updatedUser,
     });
   } catch (error) {

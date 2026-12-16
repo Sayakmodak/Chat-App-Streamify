@@ -19,6 +19,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(
   cors({
     origin: "http://localhost:5173", // that allows sending cookies to the FE, that allows a server to indicate any origins
+    credentials: true,
   }),
 );
 app.use(cookieParser());

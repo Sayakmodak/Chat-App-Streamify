@@ -2,9 +2,10 @@ import React, { useState } from 'react'
 import {Loader2, ShipWheelIcon} from "lucide-react";
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import axios from 'axios';
-import {Link, Navigate, useNavigate} from "react-router-dom";
+import {Link, useNavigate} from "react-router-dom";
 import toast from 'react-hot-toast';
 import signUpPageImg from '../assets/signUpPageImg.png';
+import api from '../lib/api';
 
 
 const SignUpPage = () => {
@@ -25,26 +26,30 @@ const SignUpPage = () => {
     });
   }
 
-
-
   const registerUser = async (userData)=>{
-    const response = await axios.post("http://localhost:3000/api/auth/register", userData);
+    const response = await api.post("auth/register", userData);
     return response.data;
   }
 
   const {mutate, data, isSuccess, isError, isPending, error} = useMutation({
     mutationFn: registerUser,
     onSuccess: (response)=>{
-      console.log(response.message);
+      queryClient.invalidateQueries({queryKey: ["authUser"]}),
+
       toast.success(
-        response.message || `${response.user.fullName} sucessfully registered`,
+        response.message || `${response.user.fullName} successfully registered`,
+        {
+          duration: 2000,
+        },
       );
-      navigate("/login");
+      navigate("/onboarding");
     },
     
     onError: (err)=>{
       console.log(err.response?.data?.message);
-      toast.error(err.response?.data?.message || "Can not registered");
+      toast.error(err.response?.data?.message || "Can not registered", {
+        duration: 2000
+      });
     }
   })
 
@@ -71,14 +76,6 @@ const SignUpPage = () => {
       password: "",
     });
   }
-
-  // if(isSuccess){
-  //   console.log("@issuccess message", data.message);
-  // }
-
-  // if(isError){
-  //   console.log(error.message);  // error.response.data.message
-  // }
 
   return (
     <div

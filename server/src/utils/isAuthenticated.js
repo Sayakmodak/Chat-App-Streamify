@@ -5,7 +5,7 @@ export const isAuthenticated = async (req, res, next) => {
     const token = req.cookies.token;
 
     if (!token) {
-      return res.status(404).json({
+      return res.status(401).json({
         success: false,
         message: "Could not find the token",
       });
@@ -13,7 +13,7 @@ export const isAuthenticated = async (req, res, next) => {
 
     const decode = jwt.verify(token, process.env.JWT_SECRET_KEY);
     if (!decode) {
-      return res.status(404).json({
+      return res.status(401).json({
         success: false,
         message: "Can not able to decode or invalid token",
       });

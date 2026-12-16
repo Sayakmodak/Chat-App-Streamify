@@ -1,5 +1,5 @@
 import {useQuery } from '@tanstack/react-query';
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom';
 import HomePage from './pages/HomePage';
 import SignUpPage from './pages/SignUpPage';
 import LoginPage from './pages/LoginPage';
@@ -9,55 +9,68 @@ import CallPage from './pages/CallPage';
 import NotificationPage from './pages/NotificationPage';
 import OnboardingPage from './pages/OnboardingPage';
 import ChatPage from './pages/ChatPage';
+import PageLoader from './components/PageLoader';
+import api from './lib/api';
 
 function App() {
-  const {data, isLoading, isSuccess, isError} = useQuery({
-    queryKey: ['authUser'],
-    queryFn: async () =>{
-      const response = await axios.get("http://localhost:3000/api/auth/me");
-      return response.data;
-    }
-  })
+    // check whether the user is authenticated or not
+    const {data, isLoading, isSuccess, isError} = useQuery({
+      queryKey: ['authUser'],
+      queryFn: async () =>{
+        // const response = await axios.get("http://localhost:3000/api/auth/me", {
+        //   withCredentials: true
+        // });
+        const response = await api.get("/auth/me");
+        return response.data;
+      },
+      retry: false,
+    })
 
-  const isUser = data?.user;
+    if(isLoading) return <PageLoader/>;
+    // console.log(data?.user);
+    const isUser = data?.user;
+    // console.log(isUser);
+    const isOnBoarded = data?.user?.isOnboarded;   // true | false
+    // console.log("isOnBoarded value from FE ", isOnBoarded);
 
   const router = createBrowserRouter([
     {
       path: "/",
-      element: <HomePage/>
+      element: <HomePage />,
     },
     {
       path: "/signup",
-      element: <SignUpPage/>
+      element: <SignUpPage />,
     },
     {
       path: "/login",
-      element: <LoginPage/>
+      // element: !isUser ? <LoginPage /> : <Navigate to="/" />,
+      element: true ? <LoginPage /> : <Navigate to="/" />,
     },
 
     {
-      element: <ProtectedRoutes isAuthenticated={isUser}/>,
+      element: <ProtectedRoutes isAuthenticated={isUser} />,
       children: [
         {
-        path: "/call",
-        element: <CallPage />,
-      },
-      {
-        path: "/notifications",
-        element: <NotificationPage />,
-      },
-      {
-        path: "/onboarding",
-        element: <OnboardingPage />,
-      },
-      {
-        path: "/chat",
-        element: <ChatPage />,
-      },
-      ]
-    }
-
-  ])
+          path: "/call",
+          element: <CallPage />,
+        },
+        {
+          path: "/notifications",
+          element: <NotificationPage />,
+        },
+        {
+          path: "/onboarding",
+          element:
+            isUser && isOnBoarded === false ? <OnboardingPage /> : <Navigate to={"/"}/>,
+        },
+        {
+          path: "/chat",
+          element: <ChatPage />,
+        },
+      ],
+    },
+  ]);
   return <RouterProvider router={router}/>;
 }
 

@@ -73,6 +73,14 @@ signIn --> token creation(jwt.sign), cookie save(res.cookie)
 isAuthenticated --> related to signIn(verifies the cookie using jwt.verify)
 req.id = decode.id;
 
-create the signUp and Login page
-after signUp redirect to the login page
-add the protected route
+
+When a user first visits your app, you likely have a useQuery({ queryKey: ["authUser"], ... }) running somewhere (such as in App.jsx) to check if they are logged in.
+• Before signing up, that query returns null (not logged in) and caches that result under the key ["authUser"].
+• When the user submits the signup form, signup creates their account and sets an authentication cookie/token.
+• However, React Query still holds the old cached null value for ["authUser"], meaning your UI won't automatically know the user is now logged in.
+
+2. How invalidateQueries solves it
+
+• onSuccess: This callback runs only after the signup function succeeds without throwing an error.
+• queryClient.invalidateQueries(...): You grab the global queryClient instance and tell it to mark specific cached data as "stale" (outdated).
+• { queryKey: ["authUser"] }: This targets the exact query responsible for fetching the logged-in user.
