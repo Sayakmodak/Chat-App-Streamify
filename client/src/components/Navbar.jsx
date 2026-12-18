@@ -1,27 +1,49 @@
 import React from 'react'
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigation } from 'react-router-dom';
 import { BellIcon, LogOutIcon, ShipWheelIcon } from 'lucide-react';
 import useAuth from './../hooks/useAuth';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import api from '../lib/api';
+import toast from 'react-hot-toast';
+import useLogout from '../hooks/useLogout';
 
 const Navbar = () => {
   const location = useLocation();
   const path = location.pathname;
   const isChatPage = path.startsWith("/chat");
-  const queryClient = useQueryClient();
+
+  const {mutate} = useLogout();
+  // const queryClient = useQueryClient();
 
   const { data, isLoading } = useAuth();
-  console.log(data);
+  // console.log(data);
 
-  const { data: logoutData } = useMutation({
-    mutationFn: async () => {
-      const response = await api.post("/auth/logout");
-      return response.data;
-    },
-  });
+  // const {
+  //   data: mutationData,
+  //   mutate,
+  //   isSuccess,
+  //   isPending,
+  // } = useMutation({
+  //   mutationFn: async () => {
+  //     const response = await api.post("/auth/logout");
+  //     return response.data;
+  //   },
 
-  console.log("LogoutData ", logoutData);
+  //   onSuccess: (res) => {
+  //     // console.log(res);
+  //     queryClient.invalidateQueries({queryKey: ["authUser"]});
+  //     toast.success(res.message || "Logged out from FE");
+  //     navigate("/login");
+  //   },
+
+  //   onError: (err)=>{
+  //     toast.error(err.response?.data?.message || "Some went wrong");
+  //   }
+  // });
+
+  const handleOnClick = ()=>{
+    mutate();
+  }
 
   return (
     <nav className="bg-base-200 border-b border-base-300 sticky top-0 z-30 h-16 flex items-center">
@@ -61,7 +83,7 @@ const Navbar = () => {
           </div>
 
           {/* Logout button */}
-          <button className="btn btn-ghost btn-circle" onClick={logoutMutation}>
+          <button className="btn btn-ghost btn-circle" onClick={handleOnClick}>
             <LogOutIcon className="h-6 w-6 text-base-content opacity-70" />
           </button>
         </div>
