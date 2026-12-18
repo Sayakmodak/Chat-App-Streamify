@@ -1,16 +1,11 @@
 import { Loader2, ShipWheelIcon } from 'lucide-react';
-import React, { useState } from 'react'
+import { useState } from 'react'
 import loginImg from "../assets/signUpPageImg.png";
-import { Link, useNavigation, useNavigate } from 'react-router-dom';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import api from '../lib/api';
-import toast from 'react-hot-toast';
+import { Link, useNavigate } from 'react-router-dom';
 import useLogin from '../hooks/useLogin';
 
 
 const LoginPage = () => {
-  
-  const navigate = useNavigate();
   const [loginData, setLoginData] = useState({
     email: "",
     password: ""
@@ -27,7 +22,7 @@ const LoginPage = () => {
 
   const handleOnSubmit = (e)=>{
     e.preventDefault();
-    console.log(loginData);
+    // console.log(loginData);
     mutate(loginData);
   }
 

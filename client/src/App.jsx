@@ -4,13 +4,13 @@ import HomePage from './pages/HomePage';
 import SignUpPage from './pages/SignUpPage';
 import LoginPage from './pages/LoginPage';
 import ProtectedRoutes from './utils/ProtectedRoutes';
-import axios from 'axios';
 import CallPage from './pages/CallPage';
 import NotificationPage from './pages/NotificationPage';
 import OnboardingPage from './pages/OnboardingPage';
 import ChatPage from './pages/ChatPage';
 import PageLoader from './components/PageLoader';
 import api from './lib/api';
+import Layout from './components/Layout';
 
 function App() {
     // check whether the user is authenticated or not
@@ -36,7 +36,11 @@ function App() {
   const router = createBrowserRouter([
     {
       path: "/",
-      element: <HomePage />,
+      element: (
+        <Layout showSidebar={true}>
+          <HomePage />
+        </Layout>
+      ),
     },
     {
       path: "/signup",
@@ -62,7 +66,11 @@ function App() {
         {
           path: "/onboarding",
           element:
-            isUser && isOnBoarded === false ? <OnboardingPage /> : <Navigate to={"/"}/>,
+            isUser && isOnBoarded === false ? (
+              <OnboardingPage />
+            ) : (
+              <Navigate to={"/"} />
+            ),
         },
         {
           path: "/chat",
