@@ -6,6 +6,22 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import api from '../lib/api';
 
 const Navbar = () => {
+  const location = useLocation();
+  const path = location.pathname;
+  const isChatPage = path.startsWith("/chat");
+  const queryClient = useQueryClient();
+
+  const { data, isLoading } = useAuth();
+  console.log(data);
+
+  const { data: logoutData } = useMutation({
+    mutationFn: async () => {
+      const response = await api.post("/auth/logout");
+      return response.data;
+    },
+  });
+
+  console.log("LogoutData ", logoutData);
 
   return (
     <nav className="bg-base-200 border-b border-base-300 sticky top-0 z-30 h-16 flex items-center">
