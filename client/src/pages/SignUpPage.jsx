@@ -176,6 +176,7 @@ const SignUpPage = () => {
                   className="btn btn-primary w-full"
                   type="submit"
                   name="submitBtn"
+                  disabled={isPending}
                 >
                   {isPending ? (
                     <>

@@ -132,16 +132,17 @@
 
 import {
   CameraIcon,
+  Loader2Icon,
   MapPinIcon,
   ShipWheelIcon,
   ShuffleIcon,
 } from "lucide-react";
 import React, { useState } from "react";
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import api from './../lib/api';
-import PageLoader from './../components/PageLoader';
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import api from "./../lib/api";
+import PageLoader from "./../components/PageLoader";
 import { LANGUAGES } from "../../constants";
-import { toast } from 'react-hot-toast';
+import { toast } from "react-hot-toast";
 
 const OnboardingPage = () => {
   const queryClient = useQueryClient();
@@ -188,14 +189,18 @@ const OnboardingPage = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["authUser"] });
       toast.success(mutationData?.message || "Onboarding done", {
-        duration: 2000
+        duration: 2000,
       });
     },
 
     onError: (err) => {
-      toast.error(err.response?.data?.message || "Something went wrong from onboarding mutation", {
-        duration: 2000
-      });
+      toast.error(
+        err.response?.data?.message ||
+          "Something went wrong from onboarding mutation",
+        {
+          duration: 2000,
+        },
+      );
     },
   });
   // console.log(mutationData);
@@ -359,15 +364,29 @@ const OnboardingPage = () => {
             <button
               className="rounded-full btn btn-primary btn-sm w-full"
               type="submit"
+              disabled={isPending}
             >
-              <ShipWheelIcon className="size-4" />
-              Complete Onboarding
+              {isPending ? (
+                <>
+                  <div className="flex gap-2 justify-center items-center">
+                    <span className="animate-spin text-gray-100">
+                      <Loader2 />
+                    </span>
+                    <span className="text-gray-100">Please wait</span>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <ShipWheelIcon className="size-4" />
+                  Complete Onboarding
+                </>
+              )}
             </button>
           </form>
         </div>
       </div>
     </div>
   );
-};;
+};
 
 export default OnboardingPage;

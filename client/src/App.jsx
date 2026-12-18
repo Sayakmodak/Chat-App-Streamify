@@ -44,8 +44,8 @@ function App() {
     },
     {
       path: "/login",
-      // element: !isUser ? <LoginPage /> : <Navigate to="/" />,
-      element: true ? <LoginPage /> : <Navigate to="/" />,
+      element: !isUser ? <LoginPage /> : <Navigate to="/" />,
+      // element: true ? <LoginPage /> : <Navigate to="/" />,
     },
 
     {
