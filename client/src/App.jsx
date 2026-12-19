@@ -11,8 +11,10 @@ import ChatPage from './pages/ChatPage';
 import PageLoader from './components/PageLoader';
 import api from './lib/api';
 import Layout from './components/Layout';
+import { useStore } from '../src/lib/themeStore.js';
 
 function App() {
+  const {theme, changeTheme} = useStore();
     // check whether the user is authenticated or not
     const {data, isLoading, isSuccess, isError} = useQuery({
       queryKey: ['authUser'],
@@ -79,7 +81,11 @@ function App() {
       ],
     },
   ]);
-  return <RouterProvider router={router}/>;
+  return (
+    <div className="min-h-screen" data-theme={theme}>
+      <RouterProvider router={router} />;
+    </div>
+  );
 }
 
 export default App

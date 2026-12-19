@@ -6,6 +6,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import api from '../lib/api';
 import toast from 'react-hot-toast';
 import useLogout from '../hooks/useLogout';
+import ThemeSelector from './ThemeSelectorDropDown';
 
 const Navbar = () => {
   const location = useLocation();
@@ -70,7 +71,7 @@ const Navbar = () => {
           </div>
 
           {/* TODO */}
-          {/* <ThemeSelector /> */}
+          <ThemeSelector />
 
           <div className="avatar">
             <div className="w-9 rounded-full">
