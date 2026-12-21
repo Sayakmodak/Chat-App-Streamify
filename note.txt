@@ -65,8 +65,6 @@ error.response.data.message --> returns user controller message
 
 <Link to"/dashboard"> instead of <a> to prevent full page reloads
 
-02:49
-
 
 signUp --> normal user data
 signIn --> token creation(jwt.sign), cookie save(res.cookie)
@@ -84,3 +82,69 @@ When a user first visits your app, you likely have a useQuery({ queryKey: ["auth
 • onSuccess: This callback runs only after the signup function succeeds without throwing an error.
 • queryClient.invalidateQueries(...): You grab the global queryClient instance and tell it to mark specific cached data as "stale" (outdated).
 • { queryKey: ["authUser"] }: This targets the exact query responsible for fetching the logged-in user.
+
+
+In Mongoose model.find() returns an array
+
+
+
+{
+  fullName: John Doe,
+  email: john@gmail.com
+  password: 1234567
+}
+{
+  fullName: Beth Doe,
+  email: beth@gmail.com
+  password: 1234567
+}
+
+Q. On second signup user does not redirects to the onboarding page
+
+The issue is a race condition caused by invalidateQueries running asynchronously right before navigate("/onboarding") executes.
+Here is what happens step-by-step on your 2nd signup:
+1. invalidateQueries({ queryKey: ["authUser"] }) starts refetching the new user in the background, but it does not wait for the request to finish.
+2. navigate("/onboarding") runs immediately on the next line.
+3. Because the refetch hasn't finished yet, React Query is still holding the stale cached data from the 1st user (or null if you logged out).
+4. Your router checks isUser && isOnBoarded === false against that old cache, sees isOnBoarded: true (or isUser: null), and immediately redirects you to /.
+5. A few milliseconds later, the authUser refetch finishes—but you've already been bounced away from /onboarding.
+
+How to Fix It
+
+
+Option 1: Update the cache directly with setQueryData (Fastest & Recommended)
+
+If your auth/register endpoint already returns the newly created user object (e.g., response.user), write it straight into the React Query cache before navigating so there is zero waiting:
+javascript
+onSuccess: (response) => {
+  // Immediately update the cache with the new user (where isOnBoarded is false)
+  queryClient.setQueryData(["authUser"], response.user);
+
+  toast.success(
+    response.message || `${response.user.fullName} successfully registered`,
+    { duration: 2000 }
+  );
+  navigate("/onboarding");
+},
+Use code with caution.
+(Note: Make sure the shape of response.user matches whatever your ["authUser"] query normally returns—for example, if ["authUser"] returns { user: ... }, pass { user: response.user } instead.)
+
+Option 2: await the invalidation
+
+If auth/register doesn't return the full user object, make onSuccess async and await the refetch so navigate("/onboarding") waits until fresh data arrives:
+javascript
+onSuccess: async (response) => {
+  await queryClient.invalidateQueries({ queryKey: ["authUser"] });
+
+  toast.success(
+    response.message || `${response.user.fullName} successfully registered`,
+    { duration: 2000 }
+  );
+  navigate("/onboarding");
+},
+
+
+
+
+jokhon sendReq button e click kora hobe tokhon outgoingReq api call hobe.
+getRecommendedFrnds e amra all Recommended users der pacchi except me. Thahole, recommended users der elm._id store kora hocche getReqIds er moddhe.

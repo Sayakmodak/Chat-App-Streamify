@@ -33,8 +33,8 @@ const SignUpPage = () => {
 
   const {mutate, data, isSuccess, isError, isPending, error} = useMutation({
     mutationFn: registerUser,
-    onSuccess: (response)=>{
-      queryClient.invalidateQueries({queryKey: ["authUser"]}),
+    onSuccess: async (response)=>{
+      await queryClient.invalidateQueries({queryKey: ["authUser"]}),
 
       toast.success(
         response.message || `${response.user.fullName} successfully registered`,

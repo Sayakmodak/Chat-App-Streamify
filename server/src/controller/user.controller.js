@@ -5,7 +5,7 @@ export const getRecommendedFriends = async (req, res) => {
   try {
     const userId = req.id;
     const currentUser = await userModel.findById(userId);
-    if (!user) {
+    if (!currentUser) {
       return res.status(404).json({
         success: false,
         message: "User not found",
@@ -15,14 +15,14 @@ export const getRecommendedFriends = async (req, res) => {
     const recommendedFriends = await userModel.find({
       $and: [
         { _id: { $ne: userId } }, // excludes the current user
-        { $id: { $nin: currentUser.friends } }, // excludes existing friends
+        { _id: { $nin: currentUser.friends } }, // excludes existing friends
         { isOnboarded: true },
       ],
     });
 
     return res.status(200).json({
       success: true,
-      message: "Successfully get recommended frinds",
+      message: "Successfully get recommended friends",
       recommendedFriends,
     });
   } catch (error) {
@@ -67,9 +67,9 @@ export const getMyFriends = async (req, res) => {
 export const sendFriendRequest = async (req, res) => {
   try {
     const userId = req.id; // sender
-    console.log(userId);
+    // console.log(userId);
     const { recipientId } = req.params; // receiver
-    console.log("recipientId is ", recipientId);
+    // console.log("recipientId is ", recipientId);
 
     // prevent sending request to me
     if (userId === recipientId) {
@@ -139,8 +139,10 @@ export const acceptFriendRequest = async (req, res) => {
   try {
     // Now, see from receiver point of view
     const userId = req.id; // receiver
+    console.log("userId ", userId);
+
     const { recipientId } = req.params;
-    console.log(recipientId);
+    console.log("recipientId ", recipientId);
 
     // check the recipient exists or not in the db
     const recipient = await userModel.findById(recipientId);
@@ -152,7 +154,7 @@ export const acceptFriendRequest = async (req, res) => {
     }
 
     // check actually a friend req is there or not
-    const friendReq = await friendModel.findById(recipientId); // returns a document
+    const friendReq = await friendModel.findOne({ recipient: recipientId }); // returns a document
     if (!friendReq) {
       return res.status(404).json({
         message: "Friend request is not found",
@@ -167,7 +169,7 @@ export const acceptFriendRequest = async (req, res) => {
     }
 
     friendReq.status = "accepted";
-    await friendModel.save();
+    await friendReq.save();
 
     // add the recipientId to the sender friend list
     await userModel.findByIdAndUpdate(friendReq.sender, {
@@ -195,7 +197,7 @@ export const acceptFriendRequest = async (req, res) => {
 export const getFriendrequests = async (req, res) => {
   try {
     const currentUserId = req.id; // recipient
-    console.log(currentUserId);
+    // console.log(currentUserId);
 
     const showAllFriendReq = await friendModel
       .find({
@@ -265,5 +267,15 @@ const acceptedMsg = async (req, res) => {
         status: "accepted",
       })
       .populate("recipient");
+  } catch (error) {}
+};
+
+const getOutgoingReq = async () => {
+  try {
+    // sender
+    await friendModel.find({
+      sender: userId,
+      status: "pending",
+    });
   } catch (error) {}
 };

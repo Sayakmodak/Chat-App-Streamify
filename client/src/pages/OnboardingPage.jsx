@@ -132,6 +132,7 @@
 
 import {
   CameraIcon,
+  Loader2,
   Loader2Icon,
   MapPinIcon,
   ShipWheelIcon,

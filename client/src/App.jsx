@@ -16,9 +16,9 @@ import { useStore } from '../src/lib/themeStore.js';
 function App() {
   const {theme, changeTheme} = useStore();
     // check whether the user is authenticated or not
-    const {data, isLoading, isSuccess, isError} = useQuery({
-      queryKey: ['authUser'],
-      queryFn: async () =>{
+    const { data, isLoading, isSuccess, isError } = useQuery({
+      queryKey: ["authUser"],
+      queryFn: async () => {
         // const response = await axios.get("http://localhost:3000/api/auth/me", {
         //   withCredentials: true
         // });
@@ -26,7 +26,7 @@ function App() {
         return response.data;
       },
       retry: false,
-    })
+    });
 
     if(isLoading) return <PageLoader/>;
     // console.log(data?.user);
@@ -63,13 +63,17 @@ function App() {
         },
         {
           path: "/notifications",
-          element: <NotificationPage />,
+          element: isUser && isOnBoarded ? (
+            <Layout showSidebar={true}>
+              <NotificationPage />
+            </Layout>
+          ) : (<Navigate to={"/login"}/>)
         },
         {
           path: "/onboarding",
           element:
             isUser && isOnBoarded === false ? (
-              <OnboardingPage />
+                <OnboardingPage />
             ) : (
               <Navigate to={"/"} />
             ),
