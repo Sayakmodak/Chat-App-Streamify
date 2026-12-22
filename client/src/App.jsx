@@ -63,24 +63,28 @@ function App() {
         },
         {
           path: "/notifications",
-          element: isUser && isOnBoarded ? (
-            <Layout showSidebar={true}>
-              <NotificationPage />
-            </Layout>
-          ) : (<Navigate to={"/login"}/>)
+          element:
+            isUser && isOnBoarded ? (
+              <Layout showSidebar={true}>
+                <NotificationPage />
+              </Layout>
+            ) : (
+              <Navigate to={"/login"} />
+            ),
         },
         {
           path: "/onboarding",
           element:
             isUser && isOnBoarded === false ? (
-                <OnboardingPage />
+              <OnboardingPage />
             ) : (
               <Navigate to={"/"} />
             ),
         },
         {
-          path: "/chat",
-          element: <ChatPage />,
+          path: "/chat/:chatId",
+          element:
+            isUser && isOnBoarded ? <ChatPage /> : <Navigate to={"/login"} />,
         },
       ],
     },

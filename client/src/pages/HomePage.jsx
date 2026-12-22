@@ -2,7 +2,6 @@ import {
   useMutation,
   useQuery,
   useQueryClient,
-  useQueryErrorResetBoundary,
 } from "@tanstack/react-query";
 import api from "./../lib/api";
 import { Link } from "react-router";

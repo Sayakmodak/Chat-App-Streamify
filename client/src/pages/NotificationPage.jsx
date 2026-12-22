@@ -2,7 +2,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import React from 'react';
 import api from '../lib/api';
 import { toast } from 'react-hot-toast';
-import { BellIcon, ChartNoAxesColumnDecreasing, ClockIcon, MessageSquareIcon, UserCheckIcon } from 'lucide-react';
+import { BellIcon, ClockIcon, MessageSquareIcon, UserCheckIcon } from 'lucide-react';
+import NoNotifications from '../components/NoNotifications';
 
 const NotificationPage = () => {
   const queryClient = useQueryClient();
@@ -25,8 +26,6 @@ const NotificationPage = () => {
 
   const showAllFriendReq = frndReqs?.showAllFriendReq || [];
   const acceptedFriendReqMsg = frndReqs?.acceptedFriendReqMsg || [];
-
-
 
   // accept friend request
   const { mutate, data, isPending } = useMutation({
@@ -59,6 +58,10 @@ const NotificationPage = () => {
           Notifications
         </div>
 
+        {/* {!frndReqs ? (
+          <>No notifications</>
+        ) : ( */}
+        {/* <> */}
         {frndReqLoading ? (
           <div className="flex justify-center py-12">
             <span className="loading loading-spinner loading-lg"></span>
@@ -76,7 +79,6 @@ const NotificationPage = () => {
                 </h2>
 
                 <div className="space-y-3">
-                  {/* friend card msg */}
                   {showAllFriendReq.map((elm) => {
                     return (
                       <div
@@ -119,13 +121,10 @@ const NotificationPage = () => {
                       </div>
                     );
                   })}
-
-                  {/* ))} */}
                 </div>
               </section>
             )}
 
-            {/* ACCEPTED REQS NOTIFICATONS */}
             {acceptedFriendReqMsg.length > 0 && (
               <section className="space-y-4">
                 <h2 className="text-xl font-semibold flex items-center gap-2">
@@ -135,10 +134,7 @@ const NotificationPage = () => {
 
                 <div className="space-y-3">
                   {acceptedFriendReqMsg.map((elm) => (
-                    <div
-                      key={elm._id}
-                      className="card bg-base-200 shadow-sm"
-                    >
+                    <div key={elm._id} className="card bg-base-200 shadow-sm">
                       <div className="card-body p-4">
                         <div className="flex items-start gap-3">
                           <div className="avatar mt-1 size-10 rounded-full">
@@ -152,8 +148,8 @@ const NotificationPage = () => {
                               {elm.recipient.fullName}
                             </h3>
                             <p className="text-sm my-1">
-                              {elm.recipient.fullName} accepted your
-                              friend request
+                              {elm.recipient.fullName} accepted your friend
+                              request
                             </p>
                             <p className="text-xs flex items-center opacity-70">
                               <ClockIcon className="h-3 w-3 mr-1" />
@@ -170,6 +166,10 @@ const NotificationPage = () => {
                   ))}
                 </div>
               </section>
+            )}
+
+            {showAllFriendReq.length === 0 && acceptedFriendReqMsg.length === 0 && (
+              <NoNotifications />
             )}
           </>
         )}

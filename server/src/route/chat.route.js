@@ -4,4 +4,6 @@ import { getSteamToken } from "../controller/chat.controller.js";
 
 const router = express.Router();
 
-router.post("/token", isAuthenticated, getSteamToken);
+router.get("/token", isAuthenticated, getSteamToken);
+
+export default router;

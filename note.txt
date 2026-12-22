@@ -148,3 +148,8 @@ onSuccess: async (response) => {
 
 jokhon sendReq button e click kora hobe tokhon outgoingReq api call hobe.
 getRecommendedFrnds e amra all Recommended users der pacchi except me. Thahole, recommended users der elm._id store kora hocche getReqIds er moddhe.
+
+
+Stream chat e backend er kaj hocche
+  -- users der upsert kora Stream e
+  -- authenticate hoyaor pore token generate kora

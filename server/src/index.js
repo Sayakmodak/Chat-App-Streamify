@@ -5,8 +5,10 @@ dotenv.config({});
 import { connectDb } from "./db/db.js";
 import authRoute from "./route/auth.route.js";
 import userRoute from "./route/user.route.js";
+import chatRoute from "./route/chat.route.js";
 import cookieParser from "cookie-parser";
 import bodyParser from "body-parser";
+import { getSteamToken } from "./controller/chat.controller.js";
 const port = process.env.PORT;
 
 const app = express();
@@ -32,6 +34,7 @@ app.get("/", async (req, res) => {
 
 app.use("/api/auth/", authRoute);
 app.use("/api/user/", userRoute);
+app.use("/api/chat/", chatRoute);
 
 app.listen(port, () => {
   console.log(`Server listening at port ${port}`);

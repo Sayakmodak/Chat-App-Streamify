@@ -1,7 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import "./index.css";
 import App from "./App.jsx";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage.jsx";
@@ -16,8 +15,11 @@ import {
   QueryClientProvider,
   useQuery,
 } from "@tanstack/react-query";
+import "./index.css";
+import "stream-chat-react/dist/css/index.css";
 import axios from "axios";
 import ProtectedRoutes from "./utils/ProtectedRoutes.jsx";
+// import "stream-chat-react/dist/css/v2/index.css";
 
 // request for getUser
 // const {data, isLoading, isError, isSuccess} = useQuery({
