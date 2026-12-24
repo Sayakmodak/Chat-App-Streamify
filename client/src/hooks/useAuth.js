@@ -2,7 +2,7 @@ import api from "../lib/api";
 import { useQuery } from "@tanstack/react-query";
 
 const useAuth = () => {
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isSuccess } = useQuery({
     queryKey: ["authUser"],
     queryFn: async () => {
       const response = await api.get("/auth/me");
@@ -10,7 +10,7 @@ const useAuth = () => {
     },
   });
 
-  return { data, isLoading };
+  return { data, isLoading, isSuccess };
 };
 
 export default useAuth;

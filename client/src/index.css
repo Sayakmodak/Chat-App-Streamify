@@ -5,67 +5,47 @@
     themes: all;
 }
 
-/* Main chat layout */
-.streamify-chat-layout {
-    display: flex;
-    width: 100%;
-    height: 93vh;
-    min-height: 0;
-    overflow: hidden;
+/* From docs */
+html,
+body,
+#root {
+    height: 100%;
 }
 
-/* Main conversation takes remaining space */
-.streamify-main-chat {
-    flex: 1;
+body {
+    margin: 0;
+}
+
+/* #root {
+    /* display: flex; */
+/* } */
+
+.str-chat {
+    --str-chat__channel-list-width: 30%;
+}
+
+.str-chat__channel {
+    width: 100%;
+}
+.str-chat__chat-view__channels>.str-chat__thread {
+    flex: 0 0 40%;
+}
+
+.channel-slots {
+    container-type: inline-size;
+    display: flex;
+    flex: 1 1 auto;
     min-width: 0;
-    min-height: 0;
-}
-
-/* Thread panel */
-.streamify-thread-scope {
-    display: flex;
-    flex: 0 0 400px;
-    width: 400px;
-    height: 100%;
-    min-height: 0;
-    overflow: hidden;
-    border-left: 1px solid #e5e7eb;
-}
-
-/* Thread fills its panel */
-.streamify-thread-scope .str-chat__thread {
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-}
-
-/* .str-chat__channel {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(to bottom, #c9e8c9, #b7e7bb);
     height: 100%;
 }
 
-.str-chat__container {
-    max-width: 1200px;
-    width: 100%;
-    height: 80% !important;
-    margin: 0 auto !important;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    overflow: hidden;
-}
+@container (max-width: 560px) {
+    .channel-slots:has(> .str-chat__chat-view__slot:not(:empty) + .str-chat__chat-view__slot:not(:empty))>.str-chat__chat-view__slot:first-child {
+        display: none;
+    }
 
-.str-chat__list {
-    background-color: #ffffff;
-    padding: 12px;
+    /* The second slot then sits next to the channel list, which draws its own edge. */
+    .channel-slots>.str-chat__chat-view__slot:not(:empty)~.str-chat__chat-view__slot:not(:empty) {
+        border-inline-start: 0;
+    }
 }
-
-.str-chat__list-notifications {
-    display: none;
-}
-
-.str-chat__message-input {
-    border-top: 1px solid #ddd;
-} */

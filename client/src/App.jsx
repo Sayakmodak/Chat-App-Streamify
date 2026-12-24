@@ -12,6 +12,7 @@ import PageLoader from './components/PageLoader';
 import api from './lib/api';
 import Layout from './components/Layout';
 import { useStore } from '../src/lib/themeStore.js';
+import ChatPage2 from './pages/ChatPage2.jsx';
 
 function App() {
   const {theme, changeTheme} = useStore();
@@ -84,7 +85,14 @@ function App() {
         {
           path: "/chat/:chatId",
           element:
-            isUser && isOnBoarded ? <ChatPage /> : <Navigate to={"/login"} />,
+            isUser && isOnBoarded ? (
+              <Layout showSidebar={false}>
+                {" "}
+                <ChatPage />
+              </Layout>
+            ) : (
+              <Navigate to={"/login"} />
+            ),
         },
       ],
     },

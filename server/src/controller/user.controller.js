@@ -139,10 +139,10 @@ export const acceptFriendRequest = async (req, res) => {
   try {
     // Now, see from receiver point of view
     const userId = req.id; // receiver
-    console.log("userId ", userId);
+    // console.log("userId ", userId);
 
     const { recipientId } = req.params;
-    console.log("recipientId ", recipientId);
+    // console.log("recipientId ", recipientId);
 
     // check the recipient exists or not in the db
     const recipient = await userModel.findById(recipientId);

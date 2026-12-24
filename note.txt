@@ -153,3 +153,6 @@ getRecommendedFrnds e amra all Recommended users der pacchi except me. Thahole, 
 Stream chat e backend er kaj hocche
   -- users der upsert kora Stream e
   -- authenticate hoyaor pore token generate kora
+
+
+curreUserId holo amr userId mane jei user ta login ache and chatId holo jei user ta k msg kora hocche

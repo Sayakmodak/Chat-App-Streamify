@@ -15,8 +15,10 @@ import {
   QueryClientProvider,
   useQuery,
 } from "@tanstack/react-query";
+
 import "./index.css";
 import "stream-chat-react/dist/css/index.css";
+
 import axios from "axios";
 import ProtectedRoutes from "./utils/ProtectedRoutes.jsx";
 // import "stream-chat-react/dist/css/v2/index.css";
