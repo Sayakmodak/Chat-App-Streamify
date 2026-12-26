@@ -161,7 +161,6 @@ const ChatPage2 = () => {
       token={token}
       chatId={chatId}
       filters={filters}
-      // handleVideoCall={handleVideoCall}
     />
   );
 };
@@ -270,7 +269,7 @@ const ConnectChatPage = ({ user, token, chatId, filters }) => {
         type: "messaging",
         id: [userId, chatId].sort().join("-"),
       }, {message: {
-        text: `${callUrl} I have started a vide call. Please join...`
+        text: `${callUrl} I have started a video call. Please join...`
       }});
       toast.success("Video call link shared");
     }
