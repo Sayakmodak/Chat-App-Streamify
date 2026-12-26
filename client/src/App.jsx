@@ -59,8 +59,8 @@ function App() {
       element: <ProtectedRoutes isAuthenticated={isUser} />,
       children: [
         {
-          path: "/call",
-          element: <CallPage />,
+          path: "/call/:callId",
+          element: isOnBoarded ? (<CallPage />) : <Navigate to={"/login"} />,
         },
         {
           path: "/notifications",
@@ -99,7 +99,7 @@ function App() {
   ]);
   return (
     <div className="min-h-screen" data-theme={theme}>
-      <RouterProvider router={router} />;
+      <RouterProvider router={router} />
     </div>
   );
 }
