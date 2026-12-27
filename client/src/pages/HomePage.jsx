@@ -54,7 +54,6 @@ const HomePage = () => {
   if (!outGoingReqLoading) {
     console.log("outGoingReqData ", outGoingReqData.getOutGoingReq);
     outGoingReqs = outGoingReqData.getOutGoingReq;
-    // console.log(outGoingReqs.length);
   }
 
   const { mutate, data, isPending, isError } = useMutation({
@@ -77,7 +76,7 @@ const HomePage = () => {
     const outGoingIds = new Set();
     if (outGoingReqs.length > 0) {
       outGoingReqs.forEach((elm) => {
-        outGoingIds.add(elm.recipient._id); // 6b27f0c2e522e401d9ffe603
+        outGoingIds.add(elm.recipient._id);
       });
     }
     setOutgoingReqIds(outGoingIds);
@@ -104,7 +103,6 @@ const HomePage = () => {
           <NoFriendsFound />
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-            {/* <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 w-full"> */}
             {friends.map((elm) => {
               return <FriendCard key={elm._id} friend={elm} />;
             })}

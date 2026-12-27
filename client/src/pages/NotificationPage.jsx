@@ -1,5 +1,4 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import React from 'react';
 import api from '../lib/api';
 import { toast } from 'react-hot-toast';
 import { BellIcon, ClockIcon, MessageSquareIcon, UserCheckIcon } from 'lucide-react';
@@ -20,9 +19,9 @@ const NotificationPage = () => {
     },
   });
 
-  if(!frndReqLoading){
-    console.log(frndReqs);
-  }
+  // if(!frndReqLoading){
+  //   <PageLoader />
+  // }
 
   const showAllFriendReq = frndReqs?.showAllFriendReq || [];
   const acceptedFriendReqMsg = frndReqs?.acceptedFriendReqMsg || [];
@@ -39,7 +38,7 @@ const NotificationPage = () => {
       queryClient.invalidateQueries({ queryKey: ["getrecommendedfriends"]});
       queryClient.invalidateQueries({ queryKey: ["getFriendReqs"] });
       toast.success("Accepted")
-      console.log(res.message);
+      // console.log(res.message);
     },
 
     onError: (err)=>{
@@ -57,11 +56,6 @@ const NotificationPage = () => {
         <div className="text-2xl sm:text-3xl font-bold tracking-tight mb-6">
           Notifications
         </div>
-
-        {/* {!frndReqs ? (
-          <>No notifications</>
-        ) : ( */}
-        {/* <> */}
         {frndReqLoading ? (
           <div className="flex justify-center py-12">
             <span className="loading loading-spinner loading-lg"></span>

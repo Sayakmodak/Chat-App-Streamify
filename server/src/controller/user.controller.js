@@ -256,26 +256,3 @@ export const getOutGoingReq = async (req, res) => {
     });
   }
 };
-
-const acceptedMsg = async (req, res) => {
-  try {
-    const senderId = req.id;
-    // sender er request accepted korbe
-    await friendModel
-      .find({
-        sender: senderId,
-        status: "accepted",
-      })
-      .populate("recipient");
-  } catch (error) {}
-};
-
-const getOutgoingReq = async () => {
-  try {
-    // sender
-    await friendModel.find({
-      sender: userId,
-      status: "pending",
-    });
-  } catch (error) {}
-};

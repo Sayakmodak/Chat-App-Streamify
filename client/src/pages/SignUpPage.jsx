@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import {Loader2, ShipWheelIcon} from "lucide-react";
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import axios from 'axios';
 import {Link, useNavigate} from "react-router-dom";
 import toast from 'react-hot-toast';
 import signUpPageImg from '../assets/signUpPageImg.png';
@@ -53,21 +52,9 @@ const SignUpPage = () => {
     }
   })
 
-  // const mutation = useMutation({
-  //   // mutationKey: userData,
-  //   mutationFn: registerUser,
-  //   onSuccess: ()=>{
-  //     queryClient.invalidateQueries({queryKey: [users]});
-  //   },
-  //   onError:(error)=>{
-  //     console.error("Error registering user", error.message);
-  //   }
-  // })
-
   const handleOnSubmit = (e)=>{
     e.preventDefault();
-    console.log("@Register user data from FE", registerUserData);
-
+    
     mutate(registerUserData);
     setRegisterUserData({
       ...registerUserData,

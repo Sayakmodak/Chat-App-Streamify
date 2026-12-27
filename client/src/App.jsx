@@ -20,9 +20,6 @@ function App() {
     const { data, isLoading, isSuccess, isError } = useQuery({
       queryKey: ["authUser"],
       queryFn: async () => {
-        // const response = await axios.get("http://localhost:3000/api/auth/me", {
-        //   withCredentials: true
-        // });
         const response = await api.get("/auth/me");
         return response.data;
       },
@@ -30,20 +27,18 @@ function App() {
     });
 
     if(isLoading) return <PageLoader/>;
-    // console.log(data?.user);
     const isUser = data?.user;
     // console.log(isUser);
-    const isOnBoarded = data?.user?.isOnboarded;   // true | false
-    // console.log("isOnBoarded value from FE ", isOnBoarded);
+    const isOnBoarded = data?.user?.isOnboarded;
 
   const router = createBrowserRouter([
     {
       path: "/",
-      element: (
+      element: isUser ?  (
         <Layout showSidebar={true}>
           <HomePage />
         </Layout>
-      ),
+      ) : (<Navigate to={"/signup"}/>),
     },
     {
       path: "/signup",
@@ -52,7 +47,6 @@ function App() {
     {
       path: "/login",
       element: !isUser ? <LoginPage /> : <Navigate to="/" />,
-      // element: true ? <LoginPage /> : <Navigate to="/" />,
     },
 
     {

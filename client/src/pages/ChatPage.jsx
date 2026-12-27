@@ -15,14 +15,13 @@ import { ChatView, Slot, ThreadSlot } from "stream-chat-react/slot-layout";
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router-dom";
-import { StreamChat, ChannelPaginator } from "stream-chat";
+import { ChannelPaginator } from "stream-chat";
 
 import api from "./../lib/api";
 import useAuth from "../hooks/useAuth";
 import ChatLoader from "../components/ChatLoader";
 import "stream-chat-react/dist/css/index.css";
 import "../index.css";
-import { Video, VideoIcon } from "lucide-react";
 
 const apiKey = import.meta.env.VITE_STREAM_API_KEY;
 import VideoCallComp from './../components/VideoCallComp';
@@ -32,35 +31,6 @@ const sort = [{ direction: -1, field: 'last_message_at' }];
 
 // const chatViewLayouts = [{ id: "channels", slots: ["thread"] }];
 const chatViewLayouts = [{ id: 'channels', slots: ['left', 'right'] }];
-
-// const handleVideoCall = () => {
-//   if (channel) {
-//     console.log("From handle video call");
-//     const callUrl = `${window.location.origin}/call/${channel.id}`;
-//     console.log("Channel id ", channel.id);
-//     client.sendMessage({
-//       text: `I have started a video call - ${callUrl}`,
-//     });
-//   }
-// };
-
-// const slotRenderers = {
-//   channel: ({ source }) => (
-//     <Channel channel={source}>
-//         <ChannelHeader />
-//         <VideoCallComp handleVideoCall={handleVideoCall} />
-//       <MessageList />
-//       <MessageComposer />
-//     </Channel>
-//   ),
-//   thread: ({ source }) => (
-//     <Thread thread={source}>
-//       <ThreadHeader />
-//       <MessageList />
-//       <MessageComposer />
-//     </Thread>
-//   ),
-// };
 
 const deriveWorkspaceNavigation = (base) => ({
   openChannel: (channel, options) =>

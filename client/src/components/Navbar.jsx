@@ -19,29 +19,6 @@ const Navbar = () => {
   const { data, isLoading } = useAuth();
   // console.log(data);
 
-  // const {
-  //   data: mutationData,
-  //   mutate,
-  //   isSuccess,
-  //   isPending,
-  // } = useMutation({
-  //   mutationFn: async () => {
-  //     const response = await api.post("/auth/logout");
-  //     return response.data;
-  //   },
-
-  //   onSuccess: (res) => {
-  //     // console.log(res);
-  //     queryClient.invalidateQueries({queryKey: ["authUser"]});
-  //     toast.success(res.message || "Logged out from FE");
-  //     navigate("/login");
-  //   },
-
-  //   onError: (err)=>{
-  //     toast.error(err.response?.data?.message || "Some went wrong");
-  //   }
-  // });
-
   const handleOnClick = ()=>{
     mutate();
   }
@@ -70,7 +47,6 @@ const Navbar = () => {
             </Link>
           </div>
 
-          {/* TODO */}
           <ThemeSelector />
 
           <div className="avatar">

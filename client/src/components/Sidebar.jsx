@@ -1,23 +1,10 @@
 import { BellIcon, HomeIcon, Rss, ShipWheelIcon, Users2Icon } from 'lucide-react';
 import { Link, NavLink, useLocation } from "react-router";
 import useAuth from '../hooks/useAuth';
-import {create} from "zustand";
-
-const useStore = create((set) => ({
-  theme: "night",
-  change: () => set((state) => ({ theme: (state.theme = "coffee") })),
-}));
 
 const Sidebar = () => {
   // const location = useLocation();
   // const currentPath = location.pathname;
-  // const {data, isLoading, isSuccess} = useQuery({
-  //   queryKey: ["authUser"],
-  //   queryFn: async ()=>{
-  //     const response = await api.get("/auth/me");
-  //     return response.data;
-  //   }
-  // })
 
   const {data, isLoading} = useAuth();
   // console.log(data);

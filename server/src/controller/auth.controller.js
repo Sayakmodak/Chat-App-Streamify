@@ -8,7 +8,7 @@ dotenv.config({});
 export const register = async (req, res) => {
   try {
     const { name, email, password } = req.body;
-    console.log(name, email, password);
+    // console.log(name, email, password);
 
     if (!name || !email || !password) {
       return res.status(400).json({
@@ -98,7 +98,7 @@ export const register = async (req, res) => {
 export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
-    console.log(email, password);
+    // console.log(email, password);
 
     const missingFields = [!email && "email", !password && "password"].filter(
       Boolean,

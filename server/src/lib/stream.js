@@ -4,7 +4,6 @@ dotenv.config({});
 
 const api_key = process.env.STREAM_API_KEY;
 const api_secret_key = process.env.STREAM_API_SECRET;
-console.log(api_key, api_secret_key);
 
 if (!api_key || !api_secret_key) {
   console.log("STREAM API and SECRET is missing");
@@ -27,7 +26,6 @@ export const upsertUsers = async (userData) => {
 export const generateStreamToken = (userId) => {
   try {
     const userIdStr = userId.toString();
-    console.log(api_key, api_secret_key);
 
     const createToken = streamClient.createToken(userIdStr);
     return createToken;

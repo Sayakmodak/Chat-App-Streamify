@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import useAuth from "../hooks/useAuth.js";
 
 import {
@@ -76,7 +76,7 @@ const CallPage = () => {
       }
     };
     initCall();
-  }, [callId, userId, token]); // ****
+  }, [callId, userId, token]);
 
   if (tokenLoading) {
     return <ChatLoader />;
@@ -151,8 +151,6 @@ export const MyParticipantList = ({ participants }) => {
     </div>
   );
 };
-
-// ... rest of the App.tsx code
 
 export const MyFloatingLocalParticipant = ({ participant }) => {
   if (!participant) {
