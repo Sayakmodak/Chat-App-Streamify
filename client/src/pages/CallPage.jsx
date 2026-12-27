@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import useAuth from "../hooks/useAuth.js";
 
 import {
@@ -30,7 +30,7 @@ const CallPage = () => {
   const { data: authUser, isLoading: authLoading, isSuccess } = useAuth();
   const userData = authUser?.user;
   const userId = authUser?.user._id;
-  console.log(userData);
+  // console.log(userData);
 
   const {
     data: tokenData,
@@ -46,7 +46,7 @@ const CallPage = () => {
     enabled: !!userData,
   });
   const token = tokenData?.token;
-  console.log(token);
+  // console.log(token);
 
   useEffect(() => {
     if (!userId || !callId || !token) {
@@ -91,7 +91,8 @@ const CallPage = () => {
         {client && call ? (
           <StreamVideo client={client}>
             <StreamCall call={call}>
-              <MyUILayout callId={callId}/>
+              <CallNotificationSounds />
+              <MyUILayout callId={callId} />
             </StreamCall>
           </StreamVideo>
         ) : (
@@ -173,3 +174,63 @@ export const MyFloatingLocalParticipant = ({ participant }) => {
     </div>
   );
 };
+
+
+const CallNotificationSounds = ()=>{
+  const audioCache = new Map();
+
+const playSoundFromUrl = async (url) => {
+  let doPlay = audioCache.get(url);
+
+  if (!doPlay) {
+    // Wait for an audio file to load
+    const canPlayPromise = new Promise((resolve) => {
+      const audio = new Audio(url);
+      audio.addEventListener("canplaythrough", () => resolve(audio), {
+        once: true,
+      });
+    });
+
+    doPlay = async () => {
+      const audio = await canPlayPromise;
+      await audio.play();
+    };
+
+    // Save to cache
+    audioCache.set(url, doPlay);
+  }
+
+  await doPlay();
+};
+
+const useNotificationSounds = () => {
+  const call = useCall();
+  // We don't want to play the sound when the user joins themself
+  const isSelf = useCallback(
+    (userId) => userId === call?.currentUserId,
+    [call],
+  );
+
+  useEffect(() => {
+    if (!call) return;
+    const unlistenJoin = call.on("call.session_participant_joined", (event) => {
+      if (!isSelf(event.participant.user.id)) {
+        playSoundFromUrl("/sounds/joined.mp3");
+      }
+    });
+
+    const unlistenLeft = call.on("call.session_participant_left", (event) => {
+      if (!isSelf(event.participant.user.id)) {
+        playSoundFromUrl("/sounds/left.mp3");
+      }
+    });
+
+    return () => {
+      unlistenJoin();
+      unlistenLeft();
+    };
+  }, [call, isSelf]);
+};
+
+  useNotificationSounds();
+}
