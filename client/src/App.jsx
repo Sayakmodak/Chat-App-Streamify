@@ -1,44 +1,51 @@
-import {useQuery } from '@tanstack/react-query';
-import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom';
-import HomePage from './pages/HomePage';
-import SignUpPage from './pages/SignUpPage';
-import LoginPage from './pages/LoginPage';
-import ProtectedRoutes from './utils/ProtectedRoutes';
-import CallPage from './pages/CallPage';
-import NotificationPage from './pages/NotificationPage';
-import OnboardingPage from './pages/OnboardingPage';
-import ChatPage from './pages/ChatPage';
-import PageLoader from './components/PageLoader';
-import api from './lib/api';
-import Layout from './components/Layout';
-import { useStore } from '../src/lib/themeStore.js';
-import ChatPage2 from './pages/ChatPage2.jsx';
+import { useQuery } from "@tanstack/react-query";
+import {
+  createBrowserRouter,
+  Navigate,
+  RouterProvider,
+} from "react-router-dom";
+import HomePage from "./pages/HomePage";
+import SignUpPage from "./pages/SignUpPage";
+import LoginPage from "./pages/LoginPage";
+import ProtectedRoutes from "./utils/ProtectedRoutes";
+import CallPage from "./pages/CallPage";
+import NotificationPage from "./pages/NotificationPage";
+import OnboardingPage from "./pages/OnboardingPage";
+import ChatPage from "./pages/ChatPage";
+import PageLoader from "./components/PageLoader";
+import api from "./lib/api";
+import Layout from "./components/Layout";
+import { useStore } from "../src/lib/themeStore.js";
+import ChatPage2 from "./pages/ChatPage2.jsx";
+import UpdatePage from "./pages/UpdatePage.jsx";
 
 function App() {
-  const {theme, changeTheme} = useStore();
-    // check whether the user is authenticated or not
-    const { data, isLoading, isSuccess, isError } = useQuery({
-      queryKey: ["authUser"],
-      queryFn: async () => {
-        const response = await api.get("/auth/me");
-        return response.data;
-      },
-      retry: false,
-    });
+  const { theme, changeTheme } = useStore();
+  // check whether the user is authenticated or not
+  const { data, isLoading, isSuccess, isError } = useQuery({
+    queryKey: ["authUser"],
+    queryFn: async () => {
+      const response = await api.get("/auth/me");
+      return response.data;
+    },
+    retry: false,
+  });
 
-    if(isLoading) return <PageLoader/>;
-    const isUser = data?.user;
-    // console.log(isUser);
-    const isOnBoarded = data?.user?.isOnboarded;
+  if (isLoading) return <PageLoader />;
+  const isUser = data?.user;
+  // console.log(isUser);
+  const isOnBoarded = data?.user?.isOnboarded;
 
   const router = createBrowserRouter([
     {
       path: "/",
-      element: isUser ?  (
+      element: isUser ? (
         <Layout showSidebar={true}>
           <HomePage />
         </Layout>
-      ) : (<Navigate to={"/signup"}/>),
+      ) : (
+        <Navigate to={"/signup"} />
+      ),
     },
     {
       path: "/signup",
@@ -54,7 +61,7 @@ function App() {
       children: [
         {
           path: "/call/:callId",
-          element: isOnBoarded ? (<CallPage />) : <Navigate to={"/login"} />,
+          element: isOnBoarded ? <CallPage /> : <Navigate to={"/login"} />,
         },
         {
           path: "/notifications",
@@ -88,6 +95,17 @@ function App() {
               <Navigate to={"/login"} />
             ),
         },
+        {
+          path: "/profile",
+          element:
+            isUser && isOnBoarded ? (
+              <Layout showSidebar={true}>
+                <UpdatePage />
+              </Layout>
+            ) : (
+              <Navigate to={"/login"} />
+            ),
+        },
       ],
     },
   ]);
@@ -98,4 +116,4 @@ function App() {
   );
 }
 
-export default App
+export default App;

@@ -1,4 +1,4 @@
-import { BellIcon, HomeIcon, Rss, ShipWheelIcon, Users2Icon } from 'lucide-react';
+import { BellIcon, HomeIcon, Rss, ShipWheelIcon, UserIcon, Users2Icon } from 'lucide-react';
 import { Link, NavLink, useLocation } from "react-router";
 import useAuth from '../hooks/useAuth';
 
@@ -53,6 +53,15 @@ const Sidebar = () => {
         >
           <BellIcon className="size-5 text-base-content opacity-70" />
           <span>Notifications</span>
+        </NavLink>
+        <NavLink
+          to={"/profile"}
+          className={({ isActive }) =>
+            `btn btn-ghost justify-start w-full gap-3 px-3 normal-case ${isActive ? "btn-active" : ""}`
+          }
+        >
+          <UserIcon className="size-5 text-base-content opacity-70" />
+          <span>Profile</span>
         </NavLink>
       </nav>
 
