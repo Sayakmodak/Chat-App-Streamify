@@ -8,9 +8,8 @@ import userRoute from "./route/user.route.js";
 import chatRoute from "./route/chat.route.js";
 import cookieParser from "cookie-parser";
 import bodyParser from "body-parser";
-import { getSteamToken } from "./controller/chat.controller.js";
+import path from "path";
 const port = process.env.PORT;
-
 const app = express();
 connectDb();
 
@@ -32,6 +31,8 @@ app.get("/", async (req, res) => {
   });
 });
 
+// any file inside uploads/ is accessible over HTTP
+app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
 app.use("/api/auth/", authRoute);
 app.use("/api/user/", userRoute);
 app.use("/api/chat/", chatRoute);

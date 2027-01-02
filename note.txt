@@ -156,3 +156,13 @@ Stream chat e backend er kaj hocche
 
 
 curreUserId holo amr userId mane jei user ta login ache and chatId holo jei user ta k msg kora hocche
+
+
+In my previous LMS project--> I used Cloudinary for storing images and videos, cuz there were lot of videos and images.
+But in this project I can use express server with multer because here few images will be there for user profile.
+
+
+Image k alada kore handle korte hoyy.
+main dekhechi
+formData theke stringify and parse kora
+if you use multer then must use multipart-formdata

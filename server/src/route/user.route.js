@@ -7,7 +7,11 @@ import {
   acceptFriendRequest,
   getFriendrequests,
   getOutGoingReq,
+  updateUser,
 } from "../controller/user.controller.js";
+import multer from "multer";
+
+const upload = multer({ dest: "uploads/" });
 
 const router = express.Router();
 
@@ -22,5 +26,6 @@ router.put("/accept-friend-request/:recipientId/accept", acceptFriendRequest);
 
 router.get("/get-friend-request", getFriendrequests);
 router.get("/get-outgoing-friend-request", getOutGoingReq);
+router.put("/updateUser", upload.single('avatar'), updateUser);
 
 export default router;

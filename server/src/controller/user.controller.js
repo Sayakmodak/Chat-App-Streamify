@@ -256,3 +256,56 @@ export const getOutGoingReq = async (req, res) => {
     });
   }
 };
+
+export const updateUser = async (req, res) => {
+  try {
+    const userId = req.id;
+    const { name, email } = req.body.data ? JSON.parse(req.body.data) : {};
+    // console.log(name, email);
+
+    const image = req.file;
+    // console.log("image from BE ", image);
+
+    const missingFields = [!name && name, !email && email].filter(Boolean);
+
+    if (!name || !email) {
+      return res.status(404).json({
+        success: false,
+        message: "All fields are required",
+        missingFields,
+      });
+    }
+
+    const user = await userModel.findById(userId).select("-password");
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "Could not find the User",
+      });
+    }
+    
+    const updatedData = {
+      fullName: name,
+      email: email,
+      ...(req.file && {
+        profilePic: `http://localhost:3000/uploads/${req.file.filename}`,
+      }), // if image then update profilePic
+    };
+
+    const updatedUser = await userModel
+      .findByIdAndUpdate(userId, updatedData, { new: true })
+      .select("-password");
+
+    return res.status(200).json({
+      success: true,
+      message: "User updated successfully",
+      updatedUser,
+    });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server error",
+    });
+  }
+};
